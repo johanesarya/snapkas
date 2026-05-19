@@ -1,0 +1,21 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "packages/api/app.py",
+      "use": "@vercel/python"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "packages/api/app.py"
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/cron/cleanup-receipts",
+      "schedule": "0 0 1 * *"
+    }
+  ]
+}
